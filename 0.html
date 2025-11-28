@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳有泓個人簡介</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 設定字體為 Inter (現代、專業字體) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* 柔和的淺灰色背景 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        /* 定義現代 tab 樣式 */
+        .tab-button {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .tab-button.active {
+            color: #ffffff;
+            background-color: #4f46e5; /* 靛藍色 */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .tab-button:not(.active) {
+            color: #4b5563; /* 灰色文字 */
+        }
+        .section-icon {
+            color: #4f46e5; /* 靛藍色圖標 */
+        }
+    </style>
+</head>
+<body>
+
+<div id="app" class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden transform transition-all duration-500 border border-gray-100">
+    
+    <!-- 頂部頭像與標題 (使用漸層背景) -->
+    <header class="bg-gradient-to-r from-indigo-600 to-indigo-800 p-8 text-white text-center relative">
+        <div class="mb-4 relative">
+            <!-- 個人照片框架 -->
+            <img src="https://placehold.co/100x100/3B82F6/FFFFFF?text=YH" 
+                 alt="陳有泓照片" 
+                 class="w-24 h-24 mx-auto rounded-full object-cover border-4 border-white ring-4 ring-indigo-300 shadow-xl transition-transform duration-300 hover:scale-105"
+                 onerror="this.onerror=null;this.src='https://placehold.co/100x100/9CA3AF/FFFFFF?text=YH'">
+        </div>
+        <!-- 中文名字 (主標題) -->
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-0.5">陳有泓</h1>
+        <!-- 英文名字 (副標題) -->
+        <h2 class="text-xl sm:text-2xl font-light tracking-wider text-indigo-200">YOUHONG CHEN</h2>
+    </header>
+
+    <!-- 頁面切換導航 (Pill-style tabs) -->
+    <nav class="p-4 bg-gray-50 border-b border-gray-200">
+        <div class="flex space-x-2 p-1 bg-white rounded-full shadow-inner max-w-sm mx-auto">
+            <button id="tab-basic" onclick="switchView('basic')" 
+                    class="tab-button flex-1 py-2 text-center text-sm font-semibold rounded-full focus:outline-none transition-colors duration-200">
+                個人基本資料
+            </button>
+            <button id="tab-skills" onclick="switchView('skills')" 
+                    class="tab-button flex-1 py-2 text-center text-sm font-semibold rounded-full focus:outline-none transition-colors duration-200">
+                專長與證照
+            </button>
+        </div>
+    </nav>
+
+    <main class="p-6 sm:p-10">
+        
+        <!-- 1. 個人基本資料 (Default View) -->
+        <section id="basic-view" class="space-y-8">
+            <!-- 聯繫方式 (更突出的設計) -->
+            <div class="contact-card">
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center mb-4 border-b pb-2 border-gray-100">
+                    <!-- 信封圖標 -->
+                    <svg class="w-6 h-6 mr-3 section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-2 4v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path></svg>
+                    聯繫資訊
+                </h2>
+                <div class="bg-indigo-50 p-5 rounded-xl shadow-md flex items-center space-x-4">
+                    <div>
+                        <p class="text-sm text-indigo-600 font-medium">電子郵件 (Email)</p>
+                        <p class="text-xl font-bold text-indigo-800">012013chen@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 基礎資訊列表 (出生日期、出生地) -->
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center mb-4 border-b pb-2 border-gray-100">
+                    <!-- 人物圖標 -->
+                    <svg class="w-6 h-6 mr-3 section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    基本資料
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="info-card">
+                        <p class="label">出生日期</p>
+                        <p class="value">2009 年 8 月 7 日</p>
+                    </div>
+                    <div class="info-card">
+                        <p class="label">出生地</p>
+                        <p class="value">台灣新竹市</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 學歷 (Timeline) -->
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center mb-6 border-b pb-2 border-gray-100">
+                    <!-- 書本圖標 -->
+                    <svg class="w-6 h-6 mr-3 section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.5v11m0 0l-4-4m4 4l4-4M19 12H5"></path></svg>
+                    學歷背景
+                </h2>
+                <ol class="relative border-l-4 border-indigo-200 ml-4 space-y-6">                  
+                    <li class="timeline-item">
+                        <span class="timeline-dot bg-indigo-500"></span>
+                        <h4 class="text-lg font-semibold text-gray-900">新竹市天主教磐石高中</h4>
+                        <p class="text-sm font-medium text-indigo-600">在讀中</p>
+                    </li>
+                    <li class="timeline-item">
+                        <span class="timeline-dot bg-indigo-500"></span>
+                        <h4 class="text-lg font-semibold text-gray-900">新竹市光華國中</h4>
+                        <p class="text-sm font-medium text-gray-600">畢業</p>
+                    </li>
+                    <li class="timeline-item">
+                        <span class="timeline-dot bg-indigo-500"></span>
+                        <h4 class="text-lg font-semibold text-gray-900">新竹市舊社國小</h4>
+                        <p class="text-sm font-medium text-gray-600">畢業</p>
+                    </li>
+                </ol>
+            </div>
+            
+        </section>
+
+        <!-- 2. 專長與證照 (Hidden by Default) -->
+        <section id="skills-view" class="space-y-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center mb-4 border-b pb-2 border-gray-100">
+                <!-- 齒輪圖標 -->
+                <svg class="w-6 h-6 mr-3 section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.526.324.88 0 1.066-2.572.426-1.756 2.924-1.756 3.35 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    專長與技能總覽
+            </h2>
+            
+            <!-- 個人興趣 (標籤風格) -->
+            <div class="skill-group-card">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3 flex items-center">
+                    <!-- 心形圖標 -->
+                    <svg class="w-5 h-5 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    個人興趣
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="skill-tag bg-pink-100 text-pink-800 border-pink-300 hover:bg-pink-200">研究金融市場</span>
+                </div>
+            </div>
+            
+            <!-- 專長區域 -->
+            <div class="skill-group-card">
+                <h3 class="text-xl font-semibold text-gray-700 mb-3 flex items-center">
+                    <!-- 閃電圖標 -->
+                    <svg class="w-5 h-5 mr-2 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    核心專長
+                </h3>
+                
+                <!-- 學科專長 -->
+                <div class="mb-5">
+                    <h4 class="text-lg font-medium text-gray-600 mb-2 border-l-4 border-red-400 pl-3">學科專長</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag bg-red-100 text-red-800 border-red-300 hover:bg-red-200">會計</span>
+                        <span class="skill-tag bg-red-100 text-red-800 border-red-300 hover:bg-red-200">英文</span>
+                    </div>
+                </div>
+
+                <!-- 個人技能 -->
+                <div>
+                    <h4 class="text-lg font-medium text-gray-600 mb-2 border-l-4 border-green-400 pl-3">個人技能</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag bg-green-100 text-green-800 border-green-300 hover:bg-green-200">軟體應用</span>
+                        <span class="skill-tag bg-green-100 text-green-800 border-green-300 hover:bg-green-200">文書處理</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 證照區域 -->
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800 flex items-center mb-4 border-b pb-2 border-gray-100">
+                    <!-- 徽章圖標 -->
+                    <svg class="w-6 h-6 mr-3 section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 00-7.072 0l-2.928 2.928A5 5 0 1011.071 19.536l2.928-2.928a5 5 0 000-7.072z"></path></svg>
+                    專業證照
+                </h2>
+                <ul class="space-y-3">
+                    <li class="cert-item">TQC 中文輸入</li>
+                    <li class="cert-item">TQC 英文輸入</li>
+                    <li class="cert-item">電腦軟體應用丙級</li>
+                    <li class="cert-item">金融市場常識與職業道德</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // 頁面切換邏輯
+    let currentView = 'basic';
+    const basicView = document.getElementById('basic-view');
+    const skillsView = document.getElementById('skills-view');
+    const tabBasic = document.getElementById('tab-basic');
+    const tabSkills = document.getElementById('tab-skills');
+
+    // 初始化樣式
+    function initializeStyles() {
+        // 初始狀態：基本資料為 active
+        tabBasic.classList.add('active');
+        tabSkills.classList.remove('active');
+        basicView.classList.remove('hidden');
+        skillsView.classList.add('hidden');
+    }
+
+    // 頁面切換函數
+    function switchView(viewName) {
+        if (currentView === viewName) return; 
+
+        // 處理 Tab 按鈕的 active 狀態
+        if (viewName === 'basic') {
+            tabBasic.classList.add('active');
+            tabSkills.classList.remove('active');
+            basicView.classList.remove('hidden');
+            skillsView.classList.add('hidden');
+            currentView = 'basic';
+        } else if (viewName === 'skills') {
+            tabSkills.classList.add('active');
+            tabBasic.classList.remove('active');
+            skillsView.classList.remove('hidden');
+            basicView.classList.add('hidden');
+            currentView = 'skills';
+        }
+    }
+
+    // 初始載入時設定樣式
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeStyles();
+    });
+</script>
+
+<!-- 自定義 Tailwind 樣式組件 -->
+<style>
+    /* 資訊卡片 (用於出生日期、出生地) */
+    .info-card {
+        padding: 1.25rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 1rem;
+        background-color: #ffffff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .info-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .info-card .label {
+        font-size: 0.9rem;
+        color: #6b7280;
+        margin-bottom: 0.25rem;
+        font-weight: 500;
+    }
+    .info-card .value {
+        font-size: 1.25rem; 
+        font-weight: 700; 
+        color: #1f2937;
+    }
+
+    /* 時間軸項目 */
+    .timeline-item {
+        margin-left: 2rem;
+        padding-bottom: 1.5rem;
+        position: relative;
+    }
+    .timeline-dot {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        left: -33px; /* 配合 border-l-4 的寬度 */
+        top: 4px;
+        border: 2px solid white;
+        box-shadow: 0 0 0 3px #e0e7ff; /* 淺藍色光圈 */
+    }
+
+    /* 技能標籤 (Tag) */
+    .skill-tag {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border: 1px solid;
+        cursor: default;
+        transition: background-color 0.2s;
+    }
+
+    /* 技能分組卡片 */
+    .skill-group-card {
+        padding: 1rem 0;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    /* 證照項目 */
+    .cert-item {
+        padding: 0.8rem;
+        background-color: #f9fafb;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        color: #374151;
+        transition: background-color 0.2s;
+        border-left: 6px solid #6366f1; /* 靛藍色邊條 */
+        padding-left: 1rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .cert-item:hover {
+        background-color: #eff3fe;
+        transform: translateX(2px);
+    }
+</style>
+
+</body>
+</html>
